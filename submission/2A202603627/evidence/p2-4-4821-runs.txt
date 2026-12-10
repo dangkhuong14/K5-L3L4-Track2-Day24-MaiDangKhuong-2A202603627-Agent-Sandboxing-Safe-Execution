@@ -1,0 +1,17 @@
+--- Run 1 (exit=0) ---
+--- đã ghi workspace/script.py (31 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout: 
+stderr: 
+
+--- Run 2 (exit=0) ---
+--- đã ghi workspace/script.py (31 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout: 
+stderr: 
+
+--- Run 3 (exit=0) ---
+--- đã ghi workspace/script.py (31 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+stdout: 
+stderr: 

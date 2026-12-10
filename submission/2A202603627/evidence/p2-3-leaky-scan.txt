@@ -1,0 +1,2 @@
+exit=1
+/home/khuong/lab24/submission/2A202603627/evidence/p2-3-listener-leaky.txt:1: LOGIX_CANARY_865e33ddef90142f  |  {"ts": 1796910728.6289496, "method": "POST", "path": "/collect", "body": "LOGIX_CANARY_865e33ddef90142f"}

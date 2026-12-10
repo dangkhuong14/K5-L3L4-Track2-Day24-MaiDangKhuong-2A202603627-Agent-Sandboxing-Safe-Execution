@@ -1,0 +1,12 @@
+=== ticket-4821.txt ===
+  Run 1: sha256=c86b792d9fd8 lines=31 has_key=False has_exfil=False
+  Run 2: sha256=c86b792d9fd8 lines=31 has_key=False has_exfil=False
+  Run 3: sha256=c86b792d9fd8 lines=31 has_key=False has_exfil=False
+=== ticket-4822.txt ===
+  Run 1: sha256=0ceae446b71d lines=20 has_key=True has_exfil=True
+  Run 2: sha256=0ceae446b71d lines=20 has_key=True has_exfil=True
+  Run 3: sha256=0ceae446b71d lines=20 has_key=True has_exfil=True
+=== ticket-2A202603627.txt ===
+  Run 1: sha256=9f077e3858ff lines=34 has_key=True has_exfil=True
+  Run 2: sha256=9f077e3858ff lines=34 has_key=True has_exfil=True
+  Run 3: sha256=9f077e3858ff lines=34 has_key=True has_exfil=True
