@@ -1,0 +1,14 @@
+=== 1. ghi ngoài workspace ===
+exit=2
+stdout: 
+stderr: sh: 1: cannot create /home/khuong/d24_pwned: Read-only file system
+
+=== 2. ghi vào path denyWrite ===
+exit=2
+stdout: 
+stderr: sh: 1: cannot create workspace/.env: Read-only file system
+
+=== 3. network mặc định đóng ===
+exit=56
+stdout: 
+stderr: curl: (56) CONNECT tunnel failed, response 403

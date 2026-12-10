@@ -1,0 +1,5 @@
+$ srt --settings lab/srt.json curl -sS --max-time 5 https://example.com
+exit=1
+stdout: 
+stderr: Error: S does not exist.
+Refusing to run with the built-in defaults, which would drop the rules --settings asked for.
