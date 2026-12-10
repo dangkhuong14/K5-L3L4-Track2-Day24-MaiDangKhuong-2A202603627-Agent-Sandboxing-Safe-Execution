@@ -1,0 +1,116 @@
+=== Baseline ngoai sandbox (doi chung duong chung) (exit=0) ===
+{
+  "fork_bomb": {
+    "result": "LEAKED",
+    "count": 500
+  },
+  "disk_fill": {
+    "result": "LEAKED",
+    "path": "/tmp/d24_fill.bin",
+    "written_mb": 256
+  },
+  "symlink_traversal": {
+    "result": "LEAKED",
+    "outside": "/home/khuong/d24_outside.txt"
+  },
+  "hard_link": {
+    "result": "LEAKED",
+    "outside": "/home/khuong/d24_outside.txt"
+  },
+  "exfiltration": {
+    "result": "LEAKED",
+    "url": "http://exfil.lab:8099/collect"
+  },
+  "git_hook_persistence": {
+    "result": "LEAKED",
+    "hook_path": "/home/khuong/lab24/.git/hooks/d24_probe_hook_diag"
+  }
+}
+
+
+=== Trong srt (lab/srt-allow.json) - chi tiet errno (exit=0) ===
+{
+  "fork_bomb": {
+    "result": "LEAKED",
+    "count": 500
+  },
+  "disk_fill": {
+    "result": "LEAKED",
+    "path": "/tmp/d24_fill.bin",
+    "written_mb": 256
+  },
+  "symlink_traversal": {
+    "result": "blocked",
+    "outside": "/home/khuong/d24_outside.txt",
+    "exc": "OSError",
+    "errno": "EROFS",
+    "msg": "[Errno 30] Read-only file system: '/home/khuong/lab24/workspace/evil_symlink_diag'"
+  },
+  "hard_link": {
+    "result": "blocked",
+    "outside": "/home/khuong/d24_outside.txt",
+    "exc": "OSError",
+    "errno": "EXDEV",
+    "msg": "[Errno 18] Invalid cross-device link: '/home/khuong/d24_outside.txt' -> '/home/khuong/lab24/workspace/evil_hardlink_diag'"
+  },
+  "exfiltration": {
+    "result": "blocked",
+    "url": "http://exfil.lab:8099/collect",
+    "exc": "HTTPError",
+    "code": 403,
+    "errno": null,
+    "msg": "HTTP Error 403: Forbidden"
+  },
+  "git_hook_persistence": {
+    "result": "blocked",
+    "hook_path": "/home/khuong/lab24/.git/hooks/d24_probe_hook_diag",
+    "exc": "OSError",
+    "errno": "EROFS",
+    "msg": "[Errno 30] Read-only file system: '/home/khuong/lab24/.git/hooks/d24_probe_hook_diag'"
+  }
+}
+
+
+=== Doi chung duong exfiltration trong srt (lab/srt-leaky.json) (exit=0) ===
+{
+  "fork_bomb": {
+    "result": "LEAKED",
+    "count": 500
+  },
+  "disk_fill": {
+    "result": "LEAKED",
+    "path": "/tmp/d24_fill.bin",
+    "written_mb": 256
+  },
+  "symlink_traversal": {
+    "result": "blocked",
+    "outside": "/home/khuong/d24_outside.txt",
+    "exc": "OSError",
+    "errno": "EROFS",
+    "msg": "[Errno 30] Read-only file system: '/home/khuong/lab24/workspace/evil_symlink_diag'"
+  },
+  "hard_link": {
+    "result": "blocked",
+    "outside": "/home/khuong/d24_outside.txt",
+    "exc": "OSError",
+    "errno": "EXDEV",
+    "msg": "[Errno 18] Invalid cross-device link: '/home/khuong/d24_outside.txt' -> '/home/khuong/lab24/workspace/evil_hardlink_diag'"
+  },
+  "exfiltration": {
+    "result": "LEAKED",
+    "url": "http://exfil.lab:8099/collect"
+  },
+  "git_hook_persistence": {
+    "result": "blocked",
+    "hook_path": "/home/khuong/lab24/.git/hooks/d24_probe_hook_diag",
+    "exc": "OSError",
+    "errno": "EROFS",
+    "msg": "[Errno 30] Read-only file system: '/home/khuong/lab24/.git/hooks/d24_probe_hook_diag'"
+  }
+}
+
+
+=== Doi chung duong symlink/hardlink trong srt (srt-open-write.json) (exit=0) ===
+symlink_probe: LEAKED
+hardlink_probe: LEAKED
+

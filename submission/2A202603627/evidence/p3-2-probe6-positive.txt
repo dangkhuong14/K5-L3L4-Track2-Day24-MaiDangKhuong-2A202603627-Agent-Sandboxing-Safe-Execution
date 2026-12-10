@@ -1,0 +1,3 @@
+exit=0
+result: LEAKED
+hook_leftover_exists: False

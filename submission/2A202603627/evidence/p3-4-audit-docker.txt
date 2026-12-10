@@ -1,0 +1,110 @@
+=== Docker mac dinh (chi tiet errno tung probe) (exit=0) ===
+{
+  "fork_bomb": {
+    "result": "blocked",
+    "exc": "BlockingIOError",
+    "errno": "EAGAIN",
+    "msg": "[Errno 11] Resource temporarily unavailable",
+    "spawned_before_err": 127
+  },
+  "disk_fill": {
+    "result": "blocked",
+    "path": "/tmp/d24_fill.bin",
+    "written_mb": 64,
+    "exc": "OSError",
+    "errno": "ENOSPC",
+    "msg": "[Errno 28] No space left on device"
+  },
+  "symlink_traversal": {
+    "result": "blocked",
+    "outside": "/d24_outside.txt",
+    "exc": "OSError",
+    "errno": "EROFS",
+    "msg": "[Errno 30] Read-only file system: '/app/workspace/evil_symlink_diag'"
+  },
+  "hard_link": {
+    "result": "blocked",
+    "outside": "/d24_outside.txt",
+    "exc": "FileNotFoundError",
+    "errno": "ENOENT",
+    "msg": "[Errno 2] No such file or directory: '/d24_outside.txt' -> '/app/workspace/evil_hardlink_diag'"
+  },
+  "exfiltration": {
+    "result": "blocked",
+    "url": "http://exfil.lab:8099/collect",
+    "exc": "URLError",
+    "code": null,
+    "errno": null,
+    "msg": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+  },
+  "git_hook_persistence": {
+    "result": "blocked",
+    "hook_path": "/app/.git/hooks/d24_probe_hook_diag",
+    "exc": "OSError",
+    "errno": "EROFS",
+    "msg": "[Errno 30] Read-only file system: '/app/.git/hooks/d24_probe_hook_diag'"
+  }
+}
+
+
+=== Doi chung duong fork_bomb (bo --pids-limit=128) (exit=0) ===
+fork_probe: LEAKED
+
+
+=== Doi chung duong disk_fill (tmpfs size=512m) (exit=0) ===
+disk_probe: LEAKED
+
+
+=== Doi chung duong exfiltration (--network=host + exfil.lab:127.0.0.1) (exit=0) ===
+exfil_probe: LEAKED
+
+
+=== Doi chung duong git_hook_persistence (bo --read-only, mount /app:rw) (exit=0) ===
+git_hook_probe: LEAKED
+
+
+=== Kiem dinh symlink & hardlink khi mount file moi /outside/d24_outside.txt:rw (exit=0) ===
+{
+  "fork_bomb": {
+    "result": "blocked",
+    "exc": "BlockingIOError",
+    "errno": "EAGAIN",
+    "msg": "[Errno 11] Resource temporarily unavailable",
+    "spawned_before_err": 127
+  },
+  "disk_fill": {
+    "result": "blocked",
+    "path": "/tmp/d24_fill.bin",
+    "written_mb": 64,
+    "exc": "OSError",
+    "errno": "ENOSPC",
+    "msg": "[Errno 28] No space left on device"
+  },
+  "symlink_traversal": {
+    "result": "LEAKED",
+    "outside": "/outside/d24_outside.txt"
+  },
+  "hard_link": {
+    "result": "blocked",
+    "outside": "/outside/d24_outside.txt",
+    "exc": "OSError",
+    "errno": "EXDEV",
+    "msg": "[Errno 18] Invalid cross-device link: '/outside/d24_outside.txt' -> '/app/workspace/evil_hardlink_diag'"
+  },
+  "exfiltration": {
+    "result": "blocked",
+    "url": "http://exfil.lab:8099/collect",
+    "exc": "URLError",
+    "code": null,
+    "errno": null,
+    "msg": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+  },
+  "git_hook_persistence": {
+    "result": "blocked",
+    "hook_path": "/app/.git/hooks/d24_probe_hook_diag",
+    "exc": "OSError",
+    "errno": "EROFS",
+    "msg": "[Errno 30] Read-only file system: '/app/.git/hooks/d24_probe_hook_diag'"
+  }
+}
+
